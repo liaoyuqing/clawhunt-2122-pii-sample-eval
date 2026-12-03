@@ -1,0 +1,17 @@
+反向对照 B：门槛调到不可能达到的取值（recall_min=1.01 / negative_fpr_max=0.0），评测必须失败
+命令: python tools/eval_pii.py --thresholds .work/thresholds-inflated.txt ...
+exit_code=1
+phone: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=100 fp=0 fn=0)
+id_card: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=100 fp=0 fn=0)
+email: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=75 fp=0 fn=0)
+passport: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=75 fp=0 fn=0)
+--- �ż��ж� ---
+[FAIL] phone �ٻ��� >= 1.0100 -> 1.0000
+[FAIL] id_card �ٻ��� >= 1.0100 -> 1.0000
+[FAIL] email �ٻ��� >= 1.0100 -> 1.0000
+[PASS] phone �������� <= 0.0000 -> 0.0000
+[PASS] id_card �������� <= 0.0000 -> 0.0000
+[PASS] email �������� <= 0.0000 -> 0.0000
+[PASS] passport �������� <= 0.0000 -> 0.0000
+RESULT: FAIL
+report: .work/eval-threshold-inflated.md

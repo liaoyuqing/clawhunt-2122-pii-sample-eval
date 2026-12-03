@@ -1,0 +1,16 @@
+命令: python tools/eval_pii.py --samples .work/verify-a/samples.jsonl --labels .work/verify-a/labels.jsonl --thresholds config/thresholds.txt --report docs/checks/eval-report.md --details-json .work/eval-details.json
+exit_code=0
+phone: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=100 fp=0 fn=0)
+id_card: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=100 fp=0 fn=0)
+email: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=75 fp=0 fn=0)
+passport: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=75 fp=0 fn=0)
+--- �ż��ж� ---
+[PASS] phone �ٻ��� >= 0.9900 -> 1.0000
+[PASS] id_card �ٻ��� >= 1.0000 -> 1.0000
+[PASS] email �ٻ��� >= 0.9900 -> 1.0000
+[PASS] phone �������� <= 0.0100 -> 0.0000
+[PASS] id_card �������� <= 0.0100 -> 0.0000
+[PASS] email �������� <= 0.0100 -> 0.0000
+[PASS] passport �������� <= 0.0100 -> 0.0000
+RESULT: PASS
+report: docs/checks/eval-report.md

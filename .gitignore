@@ -1,0 +1,17 @@
+# 运行产物：生成的样本集 / 中间报告，不入库
+.work/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# 编辑器
+.idea/
+.vscode/

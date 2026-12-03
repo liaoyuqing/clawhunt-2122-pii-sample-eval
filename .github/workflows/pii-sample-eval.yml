@@ -1,0 +1,54 @@
+name: pii-sample-eval
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  eval:
+    name: 生成样本集并评测脱敏识别门槛
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt
+
+      - name: 生成虚构样本集（运行产物，不入库）
+        run: |
+          python tools/gen_pii_samples.py --out-dir .work/samples --seed 20261203
+
+      - name: 校验同种子两次生成 SHA-256 一致（AC1）
+        run: |
+          python tools/gen_pii_samples.py --out-dir .work/samples-again --seed 20261203 --quiet
+          a=$(sha256sum .work/samples/samples.jsonl | cut -d' ' -f1)
+          b=$(sha256sum .work/samples-again/samples.jsonl | cut -d' ' -f1)
+          echo "run1=$a"
+          echo "run2=$b"
+          test "$a" = "$b"
+
+      - name: 评测召回率 / 精确率 / 负例误报率（低于门槛则本任务失败）
+        run: |
+          python tools/eval_pii.py \
+            --samples .work/samples/samples.jsonl \
+            --labels .work/samples/labels.jsonl \
+            --thresholds config/thresholds.txt \
+            --report docs/checks/eval-report.md \
+            --details-json .work/eval-details.json
+
+      - name: 单元测试
+        run: python -m pytest -q
+
+      - name: 上传评测报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: docs/checks/

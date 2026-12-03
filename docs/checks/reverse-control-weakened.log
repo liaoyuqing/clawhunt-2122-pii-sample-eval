@@ -1,0 +1,18 @@
+反向对照 A：识别规则刻意调弱（--profile weakened），门槛必须变红
+命令: python tools/eval_pii.py --profile weakened ...
+exit_code=1
+FAIL 项数=3
+phone: recall=22.00% precision=100.00% negative_fpr=0.00% (tp=22 fp=0 fn=78)
+id_card: recall=100.00% precision=84.75% negative_fpr=12.00% (tp=100 fp=18 fn=0)
+email: recall=61.33% precision=100.00% negative_fpr=0.00% (tp=46 fp=0 fn=29)
+passport: recall=100.00% precision=100.00% negative_fpr=0.00% (tp=75 fp=0 fn=0)
+--- �ż��ж� ---
+[FAIL] phone �ٻ��� >= 0.9900 -> 0.2200
+[PASS] id_card �ٻ��� >= 1.0000 -> 1.0000
+[FAIL] email �ٻ��� >= 0.9900 -> 0.6133
+[PASS] phone �������� <= 0.0100 -> 0.0000
+[FAIL] id_card �������� <= 0.0100 -> 0.1200
+[PASS] email �������� <= 0.0100 -> 0.0000
+[PASS] passport �������� <= 0.0100 -> 0.0000
+RESULT: FAIL
+report: .work/eval-weakened.md

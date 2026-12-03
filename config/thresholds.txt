@@ -1,0 +1,5 @@
+# 脱敏识别评测门槛（可直接改这里；改小门槛就会让评测失败，用于反向对照）
+phone.recall_min=0.99
+email.recall_min=0.99
+id_card.recall_min=1.0
+negative_fpr_max=0.01

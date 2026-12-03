@@ -1,0 +1,10 @@
+AC1 同种子两次生成样本文件 SHA-256 一致
+seed=20261203
+run1 exit_code=0
+run2 exit_code=0
+run1 samples.jsonl sha256=cf999109916fff6cfba97d10083a2872f7c046744f29b8ba9de92bdafcc34a98
+run2 samples.jsonl sha256=cf999109916fff6cfba97d10083a2872f7c046744f29b8ba9de92bdafcc34a98
+samples sha256 equal=true
+run1 labels.jsonl  sha256=ee0c17642dd636749c45eacc94793d9e8042c50e7ce8641fb83afb8c4031e8d7
+run2 labels.jsonl  sha256=ee0c17642dd636749c45eacc94793d9e8042c50e7ce8641fb83afb8c4031e8d7
+labels sha256 equal=true
